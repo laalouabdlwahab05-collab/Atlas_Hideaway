@@ -4,7 +4,7 @@ import path from "path";
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: "/atlas-hideaway-a103a0d4/",
+  base: "/atlas-hideaway/",
   server: {
     host: "::",
     port: 8080,
