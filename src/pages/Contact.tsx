@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { CONTACT } from "@/config";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -46,7 +47,7 @@ const Contact = () => {
     const message = encodeURIComponent(
       "Hello! I'm interested in booking a stay at Atlas Hideaway."
     );
-    window.open(`https://wa.me/212600000000?text=${message}`, "_blank");
+    window.open(`https://wa.me/${CONTACT.whatsappNumber}?text=${message}`, "_blank");
   };
 
   return (
@@ -67,7 +68,7 @@ const Contact = () => {
               Contact & Booking
             </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Ready to escape to the mountains? Send us a message or reach out 
+              Ready to escape to the mountains? Send us a message or reach out
               on WhatsApp. We respond within 24 hours.
             </p>
             <div className="divider-line" />
@@ -93,7 +94,7 @@ const Contact = () => {
                 </h2>
                 <div className="space-y-6">
                   <a
-                    href="mailto:hello@atlashideaway.com"
+                    href={`mailto:${CONTACT.email}`}
                     className="flex items-center gap-4 text-foreground hover:text-primary transition-colors group"
                   >
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -101,12 +102,12 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Email</p>
-                      <p className="font-medium">hello@atlashideaway.com</p>
+                      <p className="font-medium">{CONTACT.email}</p>
                     </div>
                   </a>
 
                   <a
-                    href="tel:+212600000000"
+                    href={`tel:${CONTACT.phoneLink}`}
                     className="flex items-center gap-4 text-foreground hover:text-primary transition-colors group"
                   >
                     <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -114,7 +115,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Phone</p>
-                      <p className="font-medium">+212 6 00 00 00 00</p>
+                      <p className="font-medium">{CONTACT.phoneDisplay}</p>
                     </div>
                   </a>
 
@@ -125,12 +126,12 @@ const Contact = () => {
                     <div>
                       <p className="text-sm text-muted-foreground">Location</p>
                       <p className="font-medium">
-                        Imlil Valley, Atlas Mountains
+                        {CONTACT.address.line1}
                         <br />
-                        Morocco
+                        {CONTACT.address.line2}
                       </p>
                       <p className="text-sm text-muted-foreground mt-2">
-                        2 hours from Marrakech Medina
+                        Escape to nature
                         <br />
                         Transfer service available
                       </p>
@@ -145,7 +146,7 @@ const Contact = () => {
                   Quick Response via WhatsApp
                 </h3>
                 <p className="text-muted-foreground mb-6">
-                  For fast replies and easy booking, message us directly on WhatsApp. 
+                  For fast replies and easy booking, message us directly on WhatsApp.
                   We're usually online and happy to answer any questions.
                 </p>
                 <Button
@@ -270,10 +271,10 @@ const Contact = () => {
           <div className="text-center space-y-4">
             <MapPin className="w-12 h-12 text-primary mx-auto" />
             <p className="font-serif text-2xl text-foreground">
-              Imlil Valley, Atlas Mountains
+              {CONTACT.address.line1}, {CONTACT.address.line2}
             </p>
             <p className="text-muted-foreground">
-              Latitude: 31.1367° N, Longitude: 7.9201° W
+              Latitude: {CONTACT.address.coordinates.lat}° N, Longitude: {CONTACT.address.coordinates.lng}° W
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Instagram, Facebook } from "lucide-react";
+import { CONTACT } from "@/config";
 
 const Footer = () => {
   return (
@@ -10,7 +11,7 @@ const Footer = () => {
           <div className="space-y-4">
             <h3 className="font-serif text-2xl text-cream">Atlas Hideaway</h3>
             <p className="text-cream/70 text-sm leading-relaxed">
-              A hidden eco guesthouse in the heart of Morocco's Atlas Mountains. 
+              A hidden eco guesthouse in the heart of Morocco's {CONTACT.address.line1}.
               Where silence speaks and nature heals.
             </p>
           </div>
@@ -42,22 +43,22 @@ const Footer = () => {
             <h4 className="font-serif text-lg text-cream">Contact</h4>
             <div className="flex flex-col gap-3">
               <a
-                href="mailto:hello@atlashideaway.com"
+                href={`mailto:${CONTACT.email}`}
                 className="flex items-center gap-2 text-cream/70 hover:text-cream transition-colors text-sm"
               >
                 <Mail size={16} />
-                hello@atlashideaway.com
+                {CONTACT.email}
               </a>
               <a
-                href="tel:+212600000000"
+                href={`tel:${CONTACT.phoneLink}`}
                 className="flex items-center gap-2 text-cream/70 hover:text-cream transition-colors text-sm"
               >
                 <Phone size={16} />
-                +212 6 00 00 00 00
+                {CONTACT.phoneDisplay}
               </a>
               <div className="flex items-start gap-2 text-cream/70 text-sm">
                 <MapPin size={16} className="mt-0.5 flex-shrink-0" />
-                <span>Imlil Valley, Atlas Mountains, Morocco</span>
+                <span>{CONTACT.address.line1}, {CONTACT.address.line2}</span>
               </div>
             </div>
           </div>
@@ -67,7 +68,7 @@ const Footer = () => {
             <h4 className="font-serif text-lg text-cream">Follow Us</h4>
             <div className="flex gap-4">
               <a
-                href="https://instagram.com"
+                href={CONTACT.socialMedia.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-cream/20 transition-colors"
@@ -76,7 +77,7 @@ const Footer = () => {
                 <Instagram size={20} />
               </a>
               <a
-                href="https://facebook.com"
+                href={CONTACT.socialMedia.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center hover:bg-cream/20 transition-colors"
@@ -97,7 +98,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Atlas Hideaway. All rights reserved.
           </p>
           <p className="text-cream/50 text-sm">
-            Crafted with love in the Atlas Mountains
+            Crafted with love in {CONTACT.address.line2}
           </p>
         </div>
       </div>
